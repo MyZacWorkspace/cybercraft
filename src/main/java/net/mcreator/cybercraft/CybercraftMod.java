@@ -19,6 +19,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.FriendlyByteBuf;
 
 import net.mcreator.cybercraft.init.CybercraftModTabs;
+import net.mcreator.cybercraft.init.CybercraftModMenus;
 import net.mcreator.cybercraft.init.CybercraftModItems;
 import net.mcreator.cybercraft.init.CybercraftModEntities;
 
@@ -43,6 +44,8 @@ public class CybercraftMod {
 		CybercraftModItems.REGISTRY.register(modEventBus);
 		CybercraftModEntities.REGISTRY.register(modEventBus);
 		CybercraftModTabs.REGISTRY.register(modEventBus);
+
+		CybercraftModMenus.REGISTRY.register(modEventBus);
 
 		// Start of user code block mod init
 		// End of user code block mod init

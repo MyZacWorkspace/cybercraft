@@ -8,9 +8,9 @@
       "registry_name": "smartphone",
       "metadata": {
         "files": [
-          "src/main/resources/assets/cybercraft/items/smartphone.json",
           "src/main/java/net/mcreator/cybercraft/item/SmartphoneItem.java",
-          "src/main/resources/assets/cybercraft/models/item/smartphone.json"
+          "src/main/resources/assets/cybercraft/models/item/smartphone.json",
+          "src/main/resources/assets/cybercraft/items/smartphone.json"
         ]
       }
     },
@@ -28,6 +28,53 @@
           "src/main/resources/data/cybercraft/neoforge/biome_modifier/hacker_biome_modifier.json"
         ]
       }
+    },
+    {
+      "name": "PhoneInterface",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "phone_interface",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/world/inventory/PhoneInterfaceMenu.java",
+          "src/main/java/net/mcreator/cybercraft/client/gui/PhoneInterfaceScreen.java"
+        ]
+      }
+    },
+    {
+      "name": "InteractWithPhone",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "interact_with_phone",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/InteractWithPhoneProcedure.java"
+        ]
+      }
     }
   ],
   "variable_elements": [],
@@ -38,15 +85,21 @@
     "en_us": {
       "item.cybercraft.smartphone": "Smartphone",
       "entity.cybercraft.hacker": "Hacker",
-      "item.cybercraft.hacker_spawn_egg": "Hacker Spawn Egg"
+      "item.cybercraft.hacker_spawn_egg": "Hacker Spawn Egg",
+      "gui.cybercraft.phone_interface.button_messages": "Messages",
+      "gui.cybercraft.phone_interface.button_empty": "",
+      "gui.cybercraft.phone_interface.label_vartime": "\u003cVAR:Time\u003e"
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/cybercraft/CybercraftMod.java",
       "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/cybercraft/init/CybercraftModTabs.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/java/net/mcreator/cybercraft/init/CybercraftModTabs.java",
+      "src/main/java/net/mcreator/cybercraft/init/CybercraftModScreens.java",
+      "src/main/java/net/mcreator/cybercraft/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/cybercraft/init/CybercraftModMenus.java",
       "src/main/java/net/mcreator/cybercraft/init/CybercraftModItems.java",
       "src/main/java/net/mcreator/cybercraft/init/CybercraftModEntities.java",
       "src/main/java/net/mcreator/cybercraft/init/CybercraftModEntityRenderers.java"

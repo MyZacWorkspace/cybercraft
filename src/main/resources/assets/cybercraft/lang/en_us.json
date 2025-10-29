@@ -1,5 +1,8 @@
 {
   "item.cybercraft.smartphone": "Smartphone",
   "entity.cybercraft.hacker": "Hacker",
-  "item.cybercraft.hacker_spawn_egg": "Hacker Spawn Egg"
+  "item.cybercraft.hacker_spawn_egg": "Hacker Spawn Egg",
+  "gui.cybercraft.phone_interface.button_messages": "Messages",
+  "gui.cybercraft.phone_interface.button_empty": "",
+  "gui.cybercraft.phone_interface.label_vartime": "\u003cVAR:Time\u003e"
 }
