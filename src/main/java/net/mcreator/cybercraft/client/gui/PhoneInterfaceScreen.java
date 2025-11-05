@@ -1,5 +1,7 @@
 package net.mcreator.cybercraft.client.gui;
 
+import net.neoforged.neoforge.network.PacketDistributor;
+
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,6 +13,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.cybercraft.world.inventory.PhoneInterfaceMenu;
+import net.mcreator.cybercraft.procedures.ChangeQuestionTextProcedure;
+import net.mcreator.cybercraft.network.PhoneInterfaceButtonMessage;
 import net.mcreator.cybercraft.init.CybercraftModScreens;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -20,7 +24,8 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 	private final int x, y, z;
 	private final Player entity;
 	private boolean menuStateUpdateActive = false;
-	Button button_empty;
+	Button button_legitimate;
+	Button button_phishing;
 
 	public PhoneInterfaceScreen(PhoneInterfaceMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
@@ -67,14 +72,23 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 
 	@Override
 	protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.drawString(this.font, Component.translatable("gui.cybercraft.phone_interface.label_vartime"), 50, 52, -12829636, false);
+		guiGraphics.drawString(this.font, ChangeQuestionTextProcedure.execute(), 34, 22, -12829636, false);
 	}
 
 	@Override
 	public void init() {
 		super.init();
-		button_empty = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_empty"), e -> {
-		}).bounds(this.leftPos + 68, this.topPos + 184, 25, 20).build();
-		this.addRenderableWidget(button_empty);
+		button_legitimate = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_legitimate"), e -> {
+		}).bounds(this.leftPos + 43, this.topPos + 175, 77, 20).build();
+		this.addRenderableWidget(button_legitimate);
+		button_phishing = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_phishing"), e -> {
+			int x = PhoneInterfaceScreen.this.x;
+			int y = PhoneInterfaceScreen.this.y;
+			if (true) {
+				PacketDistributor.sendToServer(new PhoneInterfaceButtonMessage(1, x, y, z));
+				PhoneInterfaceButtonMessage.handleButtonAction(entity, 1, x, y, z);
+			}
+		}).bounds(this.leftPos + 43, this.topPos + 139, 67, 20).build();
+		this.addRenderableWidget(button_phishing);
 	}
 }

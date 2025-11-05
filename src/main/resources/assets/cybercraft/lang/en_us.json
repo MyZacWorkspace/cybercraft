@@ -3,6 +3,14 @@
   "entity.cybercraft.hacker": "Hacker",
   "item.cybercraft.hacker_spawn_egg": "Hacker Spawn Egg",
   "gui.cybercraft.phone_interface.button_messages": "Messages",
-  "gui.cybercraft.phone_interface.button_empty": "",
-  "gui.cybercraft.phone_interface.label_vartime": "\u003cVAR:Time\u003e"
+  "gui.cybercraft.phone_interface.button_empty": "Legitimate",
+  "gui.cybercraft.phone_interface.label_vartime": "\u003cVAR:Time\u003e",
+  "gui.cybercraft.phone_interface.label_question_1_of_10": "Question",
+  "gui.cybercraft.phone_interface.button_legitimate": "Legitimate",
+  "gui.cybercraft.phone_interface.button_phishing": "Phishing",
+  "gui.cybercraft.phone_interface.label_question": "\u003cVAR:statusText\u003e",
+  "gui.cybercraft.phone_interface.label_hi": "hi",
+  "gui.cybercraft.phone_interface.question": "Hello",
+  "gui.cybercraft.phone_interface.textInput": "Hello",
+  "gui.cybercraft.phone_interface.label_empty": "ChangeQuestionText"
 }
