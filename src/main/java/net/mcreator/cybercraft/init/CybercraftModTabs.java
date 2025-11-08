@@ -22,6 +22,7 @@ public class CybercraftModTabs {
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
 		if (tabData.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
 			tabData.accept(CybercraftModItems.SMARTPHONE.get());
+			tabData.accept(CybercraftModItems.SYMMETRIC_ENCRYPTION_KEY.get());
 		} else if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
 			tabData.accept(CybercraftModItems.HACKER_SPAWN_EGG.get());
 		}
