@@ -38,7 +38,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/cybercraft/world/inventory/PhoneInterfaceMenu.java",
-          "src/main/java/net/mcreator/cybercraft/client/gui/PhoneInterfaceScreen.java"
+          "src/main/java/net/mcreator/cybercraft/client/gui/PhoneInterfaceScreen.java",
+          "src/main/java/net/mcreator/cybercraft/network/PhoneInterfaceButtonMessage.java"
         ]
       }
     },

@@ -13,39 +13,59 @@
       {
         "type": "button",
         "data": {
-          "name": "button_empty",
-          "text": "",
+          "name": "button_legitimate",
+          "text": "Legitimate",
           "isUndecorated": false,
-          "width": 25,
+          "width": 77,
           "height": 20,
-          "x": 202,
-          "y": 197,
+          "x": 177,
+          "y": 188,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_phishing",
+          "text": "Phishing",
+          "isUndecorated": false,
+          "onClick": {
+            "name": "ChangeQuestionText"
+          },
+          "width": 67,
+          "height": 20,
+          "x": 177,
+          "y": 152,
           "locked": false
         }
       },
       {
         "type": "label",
         "data": {
-          "name": "label_vartime",
+          "name": "label_empty",
           "text": {
-            "fixedValue": "<VAR:Time>"
+            "fixedValue": "",
+            "name": "ChangeQuestionText"
           },
           "color": {
             "value": -12829636,
             "falpha": 0.0
           },
-          "x": 184,
-          "y": 65,
+          "x": 168,
+          "y": 35,
           "locked": false
         }
       }
     ],
+    "onOpen": {
+      "name": "ChangeQuestionText"
+    },
     "gridSettings": {
       "sx": 18,
       "sy": 18,
       "ox": 11,
       "oy": 15,
-      "snapOnGrid": false
+      "snapOnGrid": true
     }
   }
 }
