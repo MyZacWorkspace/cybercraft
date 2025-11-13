@@ -12,5 +12,10 @@
   "gui.cybercraft.phone_interface.label_hi": "hi",
   "gui.cybercraft.phone_interface.question": "Hello",
   "gui.cybercraft.phone_interface.textInput": "Hello",
-  "gui.cybercraft.phone_interface.label_empty": "ChangeQuestionText"
+  "gui.cybercraft.phone_interface.label_empty": "ChangeQuestionText",
+  "gui.cybercraft.phone_interface.show_answer": "",
+  "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e",
+  "gui.cybercraft.phone_interface.label_varquestion1": "\u003cVAR:question1\u003e",
+  "gui.cybercraft.phone_interface.label_proc_display_question": "",
+  "gui.cybercraft.phone_interface.label_proc_display_answer": ""
 }

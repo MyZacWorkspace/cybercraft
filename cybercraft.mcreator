@@ -24,8 +24,8 @@
         "files": [
           "src/main/java/net/mcreator/cybercraft/entity/HackerEntity.java",
           "src/main/resources/assets/cybercraft/items/hacker_spawn_egg.json",
-          "src/main/java/net/mcreator/cybercraft/client/renderer/HackerRenderer.java",
-          "src/main/resources/data/cybercraft/neoforge/biome_modifier/hacker_biome_modifier.json"
+          "src/main/resources/data/cybercraft/neoforge/biome_modifier/hacker_biome_modifier.json",
+          "src/main/java/net/mcreator/cybercraft/client/renderer/HackerRenderer.java"
         ]
       }
     },
@@ -78,21 +78,208 @@
       }
     },
     {
-      "name": "ChangeQuestionText",
+      "name": "CheckIfPhishing",
       "type": "procedure",
       "compiles": true,
       "locked_code": false,
-      "registry_name": "change_question_text",
+      "registry_name": "check_if_phishing",
       "metadata": {
-        "dependencies": [],
-        "files": [
-          "src/main/java/net/mcreator/cybercraft/procedures/ChangeQuestionTextProcedure.java"
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
         ],
-        "return_type": "string"
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/CheckIfPhishingProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "SetGlobalVariables",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "set_global_variables",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/SetGlobalVariablesProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "ArrayList",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "array_list",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/ArrayListProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "ChangeQuestion",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "change_question",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/ChangeQuestionProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "DisplayQuestion",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "display_question",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/DisplayQuestionProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "DisplayAnswer",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "display_answer",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/DisplayAnswerProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "ClearAnswer",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "clear_answer",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/ClearAnswerProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "CheckIfLegitimate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "check_if_legitimate",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/CheckIfLegitimateProcedure.java"
+        ]
       }
     }
   ],
-  "variable_elements": [],
+  "variable_elements": [
+    {
+      "name": "questionNum",
+      "type": "number",
+      "scope": "map",
+      "value": "0.0"
+    },
+    {
+      "name": "displayAnswer",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "question1",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "answer1",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "question2",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "answer2",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "displayQuestion",
+      "type": "string",
+      "scope": "map",
+      "value": "\"\""
+    },
+    {
+      "name": "allQuestions",
+      "type": "arraylist",
+      "scope": "map",
+      "value": "new ArrayList\u003c\u003e()"
+    },
+    {
+      "name": "allAnswers",
+      "type": "arraylist",
+      "scope": "map",
+      "value": "new ArrayList\u003c\u003e()"
+    }
+  ],
   "sound_elements": [],
   "tag_elements": {},
   "tab_element_order": {},
@@ -111,13 +298,19 @@
       "gui.cybercraft.phone_interface.label_hi": "hi",
       "gui.cybercraft.phone_interface.question": "Hello",
       "gui.cybercraft.phone_interface.textInput": "Hello",
-      "gui.cybercraft.phone_interface.label_empty": "ChangeQuestionText"
+      "gui.cybercraft.phone_interface.label_empty": "ChangeQuestionText",
+      "gui.cybercraft.phone_interface.show_answer": "",
+      "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e",
+      "gui.cybercraft.phone_interface.label_varquestion1": "\u003cVAR:question1\u003e",
+      "gui.cybercraft.phone_interface.label_proc_display_question": "",
+      "gui.cybercraft.phone_interface.label_proc_display_answer": ""
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/cybercraft/CybercraftMod.java",
       "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/cybercraft/network/CybercraftModVariables.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mcreator/cybercraft/init/CybercraftModTabs.java",
       "src/main/java/net/mcreator/cybercraft/init/CybercraftModScreens.java",

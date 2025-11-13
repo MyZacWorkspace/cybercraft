@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.FriendlyByteBuf;
 
+import net.mcreator.cybercraft.network.CybercraftModVariables;
 import net.mcreator.cybercraft.init.CybercraftModTabs;
 import net.mcreator.cybercraft.init.CybercraftModMenus;
 import net.mcreator.cybercraft.init.CybercraftModItems;
@@ -44,6 +45,7 @@ public class CybercraftMod {
 		CybercraftModItems.REGISTRY.register(modEventBus);
 		CybercraftModEntities.REGISTRY.register(modEventBus);
 		CybercraftModTabs.REGISTRY.register(modEventBus);
+		CybercraftModVariables.ATTACHMENT_TYPES.register(modEventBus);
 
 		CybercraftModMenus.REGISTRY.register(modEventBus);
 

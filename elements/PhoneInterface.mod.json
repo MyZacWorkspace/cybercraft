@@ -16,6 +16,9 @@
           "name": "button_legitimate",
           "text": "Legitimate",
           "isUndecorated": false,
+          "onClick": {
+            "name": "CheckIfLegitimate"
+          },
           "width": 77,
           "height": 20,
           "x": 177,
@@ -30,7 +33,7 @@
           "text": "Phishing",
           "isUndecorated": false,
           "onClick": {
-            "name": "ChangeQuestionText"
+            "name": "CheckIfPhishing"
           },
           "width": 67,
           "height": 20,
@@ -42,10 +45,10 @@
       {
         "type": "label",
         "data": {
-          "name": "label_empty",
+          "name": "label_proc_display_question",
           "text": {
             "fixedValue": "",
-            "name": "ChangeQuestionText"
+            "name": "DisplayQuestion"
           },
           "color": {
             "value": -12829636,
@@ -55,11 +58,25 @@
           "y": 35,
           "locked": false
         }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_proc_display_answer",
+          "text": {
+            "fixedValue": "",
+            "name": "DisplayAnswer"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "x": 177,
+          "y": 107,
+          "locked": false
+        }
       }
     ],
-    "onOpen": {
-      "name": "ChangeQuestionText"
-    },
     "gridSettings": {
       "sx": 18,
       "sy": 18,

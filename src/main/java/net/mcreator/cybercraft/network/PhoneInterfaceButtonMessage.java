@@ -15,7 +15,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.cybercraft.procedures.ChangeQuestionTextProcedure;
+import net.mcreator.cybercraft.procedures.CheckIfPhishingProcedure;
+import net.mcreator.cybercraft.procedures.CheckIfLegitimateProcedure;
 import net.mcreator.cybercraft.CybercraftMod;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD)
@@ -47,9 +48,13 @@ public record PhoneInterfaceButtonMessage(int buttonID, int x, int y, int z) imp
 		// security measure to prevent arbitrary chunk generation
 		if (!world.hasChunkAt(new BlockPos(x, y, z)))
 			return;
+		if (buttonID == 0) {
+
+			CheckIfLegitimateProcedure.execute(world);
+		}
 		if (buttonID == 1) {
 
-			ChangeQuestionTextProcedure.execute();
+			CheckIfPhishingProcedure.execute(world);
 		}
 	}
 

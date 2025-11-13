@@ -15,7 +15,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.cybercraft.procedures.ChangeQuestionTextProcedure;
 import net.mcreator.cybercraft.init.CybercraftModMenus;
 
 import java.util.function.Supplier;
@@ -27,7 +26,7 @@ public class PhoneInterfaceMenu extends AbstractContainerMenu implements Cybercr
 	public final Map<String, Object> menuState = new HashMap<>() {
 		@Override
 		public Object put(String key, Object value) {
-			if (!this.containsKey(key) && this.size() >= 3)
+			if (!this.containsKey(key) && this.size() >= 4)
 				return null;
 			return super.put(key, value);
 		}
@@ -56,7 +55,6 @@ public class PhoneInterfaceMenu extends AbstractContainerMenu implements Cybercr
 			this.z = pos.getZ();
 			access = ContainerLevelAccess.create(world, pos);
 		}
-		ChangeQuestionTextProcedure.execute();
 	}
 
 	@Override

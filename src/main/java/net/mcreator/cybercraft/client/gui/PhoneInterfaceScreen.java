@@ -13,7 +13,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.cybercraft.world.inventory.PhoneInterfaceMenu;
-import net.mcreator.cybercraft.procedures.ChangeQuestionTextProcedure;
+import net.mcreator.cybercraft.procedures.DisplayQuestionProcedure;
+import net.mcreator.cybercraft.procedures.DisplayAnswerProcedure;
 import net.mcreator.cybercraft.network.PhoneInterfaceButtonMessage;
 import net.mcreator.cybercraft.init.CybercraftModScreens;
 
@@ -72,13 +73,20 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 
 	@Override
 	protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.drawString(this.font, ChangeQuestionTextProcedure.execute(), 34, 22, -12829636, false);
+		guiGraphics.drawString(this.font, DisplayQuestionProcedure.execute(world), 34, 22, -12829636, false);
+		guiGraphics.drawString(this.font, DisplayAnswerProcedure.execute(world), 43, 94, -12829636, false);
 	}
 
 	@Override
 	public void init() {
 		super.init();
 		button_legitimate = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_legitimate"), e -> {
+			int x = PhoneInterfaceScreen.this.x;
+			int y = PhoneInterfaceScreen.this.y;
+			if (true) {
+				PacketDistributor.sendToServer(new PhoneInterfaceButtonMessage(0, x, y, z));
+				PhoneInterfaceButtonMessage.handleButtonAction(entity, 0, x, y, z);
+			}
 		}).bounds(this.leftPos + 43, this.topPos + 175, 77, 20).build();
 		this.addRenderableWidget(button_legitimate);
 		button_phishing = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_phishing"), e -> {
