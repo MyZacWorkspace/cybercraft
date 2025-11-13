@@ -103,15 +103,15 @@ public class CybercraftModVariables {
 
 	public static class MapVariables extends SavedData {
 		public static final String DATA_NAME = "cybercraft_mapvars";
-		public double questionNum = 0.0;
-		public String displayAnswer = "\"\"";
-		public String question1 = "\"\"";
-		public String answer1 = "\"\"";
-		public String question2 = "\"\"";
-		public String answer2 = "\"\"";
-		public String displayQuestion = "\"\"";
 		public ArrayList<Object> allQuestions = new ArrayList<>();
 		public ArrayList<Object> allAnswers = new ArrayList<>();
+		public double questionNum = 0.0;
+		public String question2 = "\"\"";
+		public String answer2 = "\"\"";
+		public String displayAnswer = "\"\"";
+		public String displayQuestion = "\"\"";
+		public String question1 = "\"\"";
+		public String answer1 = "\"\"";
 
 		public static MapVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
 			MapVariables data = new MapVariables();
@@ -120,13 +120,6 @@ public class CybercraftModVariables {
 		}
 
 		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
-			questionNum = nbt.getDouble("questionNum");
-			displayAnswer = nbt.getString("displayAnswer");
-			question1 = nbt.getString("question1");
-			answer1 = nbt.getString("answer1");
-			question2 = nbt.getString("question2");
-			answer2 = nbt.getString("answer2");
-			displayQuestion = nbt.getString("displayQuestion");
 			{
 				ListTag allQuestions_list = nbt.getList("allQuestions", Tag.TAG_STRING);
 				for (int i = 0; i < allQuestions_list.size(); i++) {
@@ -139,17 +132,17 @@ public class CybercraftModVariables {
 					allAnswers.add(allAnswers_list.getString(i));
 				}
 			}
+			questionNum = nbt.getDouble("questionNum");
+			question2 = nbt.getString("question2");
+			answer2 = nbt.getString("answer2");
+			displayAnswer = nbt.getString("displayAnswer");
+			displayQuestion = nbt.getString("displayQuestion");
+			question1 = nbt.getString("question1");
+			answer1 = nbt.getString("answer1");
 		}
 
 		@Override
 		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
-			nbt.putDouble("questionNum", questionNum);
-			nbt.putString("displayAnswer", displayAnswer);
-			nbt.putString("question1", question1);
-			nbt.putString("answer1", answer1);
-			nbt.putString("question2", question2);
-			nbt.putString("answer2", answer2);
-			nbt.putString("displayQuestion", displayQuestion);
 			{
 				ListTag allQuestions_list = new ListTag();
 				for (String s : allQuestions.stream().map(String::valueOf).toList()) {
@@ -164,6 +157,13 @@ public class CybercraftModVariables {
 				}
 				nbt.put("allAnswers", allAnswers_list);
 			}
+			nbt.putDouble("questionNum", questionNum);
+			nbt.putString("question2", question2);
+			nbt.putString("answer2", answer2);
+			nbt.putString("displayAnswer", displayAnswer);
+			nbt.putString("displayQuestion", displayQuestion);
+			nbt.putString("question1", question1);
+			nbt.putString("answer1", answer1);
 			return nbt;
 		}
 
