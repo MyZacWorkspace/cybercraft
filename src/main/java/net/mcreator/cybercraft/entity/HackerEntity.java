@@ -26,8 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.mcreator.cybercraft.init.CybercraftModEntities;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.minecraft.advancements.critereon.EntityHurtPlayerTrigger;
 
 public class HackerEntity extends Monster {
 	public HackerEntity(EntityType<HackerEntity> type, Level world) {
@@ -86,5 +84,4 @@ public class HackerEntity extends Monster {
 		builder = builder.add(Attributes.STEP_HEIGHT, 0.6);
 		return builder;
 	}
-
 }

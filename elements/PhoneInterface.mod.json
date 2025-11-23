@@ -21,8 +21,8 @@
           },
           "width": 77,
           "height": 20,
-          "x": 177,
-          "y": 188,
+          "x": 174,
+          "y": 131,
           "locked": false
         }
       },
@@ -37,8 +37,8 @@
           },
           "width": 67,
           "height": 20,
-          "x": 177,
-          "y": 152,
+          "x": 179,
+          "y": 160,
           "locked": false
         }
       },
@@ -54,8 +54,8 @@
             "value": -12829636,
             "falpha": 0.0
           },
-          "x": 168,
-          "y": 35,
+          "x": 150,
+          "y": 26,
           "locked": false
         }
       },
@@ -75,8 +75,27 @@
           "y": 107,
           "locked": false
         }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_next",
+          "text": "Next",
+          "isUndecorated": false,
+          "onClick": {
+            "name": "NextQuestion"
+          },
+          "width": 46,
+          "height": 20,
+          "x": 190,
+          "y": 188,
+          "locked": false
+        }
       }
     ],
+    "onOpen": {
+      "name": "ChangeQuestion"
+    },
     "gridSettings": {
       "sx": 18,
       "sy": 18,

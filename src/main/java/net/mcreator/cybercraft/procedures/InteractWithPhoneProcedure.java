@@ -38,5 +38,6 @@ public class InteractWithPhoneProcedure {
 				}
 			}, _bpos);
 		}
+		ClearAnswerProcedure.execute(world);
 	}
 }

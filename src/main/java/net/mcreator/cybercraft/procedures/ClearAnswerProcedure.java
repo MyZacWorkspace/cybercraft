@@ -1,18 +1,12 @@
 package net.mcreator.cybercraft.procedures;
 
-import net.neoforged.bus.api.Event;
+import net.minecraft.world.level.LevelAccessor;
 
-@EventBusSubscriber
+import net.mcreator.cybercraft.network.CybercraftModVariables;
+
 public class ClearAnswerProcedure {
-	@SubscribeEvent
-	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-		execute(event);
-	}
-
-	public static void execute() {
-		execute(null);
-	}
-
-	private static void execute(@Nullable Event event) {
+	public static void execute(LevelAccessor world) {
+		CybercraftModVariables.MapVariables.get(world).displayAnswer = "";
+		CybercraftModVariables.MapVariables.get(world).syncData(world);
 	}
 }

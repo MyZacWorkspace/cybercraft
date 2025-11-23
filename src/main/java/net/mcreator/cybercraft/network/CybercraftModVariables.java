@@ -103,15 +103,15 @@ public class CybercraftModVariables {
 
 	public static class MapVariables extends SavedData {
 		public static final String DATA_NAME = "cybercraft_mapvars";
-		public ArrayList<Object> allQuestions = new ArrayList<>();
-		public ArrayList<Object> allAnswers = new ArrayList<>();
+		public ArrayList<Object> questions = new ArrayList<>();
+		public ArrayList<Object> answers = new ArrayList<>();
 		public double questionNum = 0.0;
-		public String question2 = "\"\"";
-		public String answer2 = "\"\"";
 		public String displayAnswer = "\"\"";
 		public String displayQuestion = "\"\"";
-		public String question1 = "\"\"";
-		public String answer1 = "\"\"";
+		public String allQuestions = "\"\"";
+		public String allAnswers = "\"\"";
+		public boolean nextQuestion = false;
+		public boolean disableButton = false;
 
 		public static MapVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
 			MapVariables data = new MapVariables();
@@ -121,49 +121,49 @@ public class CybercraftModVariables {
 
 		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
 			{
-				ListTag allQuestions_list = nbt.getList("allQuestions", Tag.TAG_STRING);
-				for (int i = 0; i < allQuestions_list.size(); i++) {
-					allQuestions.add(allQuestions_list.getString(i));
+				ListTag questions_list = nbt.getList("questions", Tag.TAG_STRING);
+				for (int i = 0; i < questions_list.size(); i++) {
+					questions.add(questions_list.getString(i));
 				}
 			}
 			{
-				ListTag allAnswers_list = nbt.getList("allAnswers", Tag.TAG_STRING);
-				for (int i = 0; i < allAnswers_list.size(); i++) {
-					allAnswers.add(allAnswers_list.getString(i));
+				ListTag answers_list = nbt.getList("answers", Tag.TAG_STRING);
+				for (int i = 0; i < answers_list.size(); i++) {
+					answers.add(answers_list.getString(i));
 				}
 			}
 			questionNum = nbt.getDouble("questionNum");
-			question2 = nbt.getString("question2");
-			answer2 = nbt.getString("answer2");
 			displayAnswer = nbt.getString("displayAnswer");
 			displayQuestion = nbt.getString("displayQuestion");
-			question1 = nbt.getString("question1");
-			answer1 = nbt.getString("answer1");
+			allQuestions = nbt.getString("allQuestions");
+			allAnswers = nbt.getString("allAnswers");
+			nextQuestion = nbt.getBoolean("nextQuestion");
+			disableButton = nbt.getBoolean("disableButton");
 		}
 
 		@Override
 		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
 			{
-				ListTag allQuestions_list = new ListTag();
-				for (String s : allQuestions.stream().map(String::valueOf).toList()) {
-					allQuestions_list.add(StringTag.valueOf(s));
+				ListTag questions_list = new ListTag();
+				for (String s : questions.stream().map(String::valueOf).toList()) {
+					questions_list.add(StringTag.valueOf(s));
 				}
-				nbt.put("allQuestions", allQuestions_list);
+				nbt.put("questions", questions_list);
 			}
 			{
-				ListTag allAnswers_list = new ListTag();
-				for (String s : allAnswers.stream().map(String::valueOf).toList()) {
-					allAnswers_list.add(StringTag.valueOf(s));
+				ListTag answers_list = new ListTag();
+				for (String s : answers.stream().map(String::valueOf).toList()) {
+					answers_list.add(StringTag.valueOf(s));
 				}
-				nbt.put("allAnswers", allAnswers_list);
+				nbt.put("answers", answers_list);
 			}
 			nbt.putDouble("questionNum", questionNum);
-			nbt.putString("question2", question2);
-			nbt.putString("answer2", answer2);
 			nbt.putString("displayAnswer", displayAnswer);
 			nbt.putString("displayQuestion", displayQuestion);
-			nbt.putString("question1", question1);
-			nbt.putString("answer1", answer1);
+			nbt.putString("allQuestions", allQuestions);
+			nbt.putString("allAnswers", allAnswers);
+			nbt.putBoolean("nextQuestion", nextQuestion);
+			nbt.putBoolean("disableButton", disableButton);
 			return nbt;
 		}
 

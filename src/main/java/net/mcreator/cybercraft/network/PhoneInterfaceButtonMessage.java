@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.cybercraft.procedures.NextQuestionProcedure;
 import net.mcreator.cybercraft.procedures.CheckIfPhishingProcedure;
 import net.mcreator.cybercraft.procedures.CheckIfLegitimateProcedure;
 import net.mcreator.cybercraft.CybercraftMod;
@@ -55,6 +56,10 @@ public record PhoneInterfaceButtonMessage(int buttonID, int x, int y, int z) imp
 		if (buttonID == 1) {
 
 			CheckIfPhishingProcedure.execute(world);
+		}
+		if (buttonID == 2) {
+
+			NextQuestionProcedure.execute(world);
 		}
 	}
 

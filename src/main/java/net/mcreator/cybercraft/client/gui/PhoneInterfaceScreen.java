@@ -27,6 +27,7 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 	private boolean menuStateUpdateActive = false;
 	Button button_legitimate;
 	Button button_phishing;
+	Button button_next;
 
 	public PhoneInterfaceScreen(PhoneInterfaceMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
@@ -73,7 +74,7 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 
 	@Override
 	protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.drawString(this.font, DisplayQuestionProcedure.execute(world), 34, 22, -12829636, false);
+		guiGraphics.drawString(this.font, DisplayQuestionProcedure.execute(world), 16, 13, -12829636, false);
 		guiGraphics.drawString(this.font, DisplayAnswerProcedure.execute(world), 43, 94, -12829636, false);
 	}
 
@@ -87,7 +88,7 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 				PacketDistributor.sendToServer(new PhoneInterfaceButtonMessage(0, x, y, z));
 				PhoneInterfaceButtonMessage.handleButtonAction(entity, 0, x, y, z);
 			}
-		}).bounds(this.leftPos + 43, this.topPos + 175, 77, 20).build();
+		}).bounds(this.leftPos + 40, this.topPos + 118, 77, 20).build();
 		this.addRenderableWidget(button_legitimate);
 		button_phishing = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_phishing"), e -> {
 			int x = PhoneInterfaceScreen.this.x;
@@ -96,7 +97,16 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 				PacketDistributor.sendToServer(new PhoneInterfaceButtonMessage(1, x, y, z));
 				PhoneInterfaceButtonMessage.handleButtonAction(entity, 1, x, y, z);
 			}
-		}).bounds(this.leftPos + 43, this.topPos + 139, 67, 20).build();
+		}).bounds(this.leftPos + 45, this.topPos + 147, 67, 20).build();
 		this.addRenderableWidget(button_phishing);
+		button_next = Button.builder(Component.translatable("gui.cybercraft.phone_interface.button_next"), e -> {
+			int x = PhoneInterfaceScreen.this.x;
+			int y = PhoneInterfaceScreen.this.y;
+			if (true) {
+				PacketDistributor.sendToServer(new PhoneInterfaceButtonMessage(2, x, y, z));
+				PhoneInterfaceButtonMessage.handleButtonAction(entity, 2, x, y, z);
+			}
+		}).bounds(this.leftPos + 56, this.topPos + 175, 46, 20).build();
+		this.addRenderableWidget(button_next);
 	}
 }

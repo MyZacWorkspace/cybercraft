@@ -9,5 +9,9 @@
   "gui.cybercraft.phone_interface.label_proc_display_answer": "",
   "gui.cybercraft.phone_interface.show_answer": "",
   "gui.cybercraft.phone_interface.label_proc_display_question": "",
-  "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e"
+  "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e",
+  "gui.cybercraft.phone_interface.button_legitimate": "Legitimate",
+  "gui.cybercraft.phone_interface.button_phishing": "Phishing",
+  "item.cybercraft.symmetric_encryption_key": "Symmetric Encryption Key",
+  "gui.cybercraft.phone_interface.button_next": "Next"
 }
