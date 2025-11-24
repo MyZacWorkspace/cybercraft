@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.cybercraft.world.inventory.PhoneInterfaceMenu;
+import net.mcreator.cybercraft.procedures.DisplayTimeProcedure;
 import net.mcreator.cybercraft.procedures.DisplayQuestionProcedure;
 import net.mcreator.cybercraft.procedures.DisplayAnswerProcedure;
 import net.mcreator.cybercraft.network.PhoneInterfaceButtonMessage;
@@ -74,8 +75,9 @@ public class PhoneInterfaceScreen extends AbstractContainerScreen<PhoneInterface
 
 	@Override
 	protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.drawString(this.font, DisplayQuestionProcedure.execute(world), 16, 13, -12829636, false);
+		guiGraphics.drawString(this.font, DisplayQuestionProcedure.execute(world), 16, 31, -12829636, false);
 		guiGraphics.drawString(this.font, DisplayAnswerProcedure.execute(world), 43, 94, -12829636, false);
+		guiGraphics.drawString(this.font, DisplayTimeProcedure.execute(world), 52, 13, -12829636, false);
 	}
 
 	@Override
