@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": "minecraft:diamond"
+  },
+  "result": {
+    "id": "cybercraft:diamond_key",
+    "count": 1
+  }
+}

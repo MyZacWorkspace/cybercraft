@@ -12,7 +12,7 @@
   "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e",
   "gui.cybercraft.phone_interface.button_legitimate": "Legitimate",
   "gui.cybercraft.phone_interface.button_phishing": "Phishing",
-  "item.cybercraft.symmetric_encryption_key": "Symmetric Encryption Key",
   "gui.cybercraft.phone_interface.button_next": "Next",
-  "gui.cybercraft.phone_interface.label_clock": "Clock"
+  "gui.cybercraft.phone_interface.label_clock": "Clock",
+  "item.cybercraft.diamond_key": "Breakable Key"
 }

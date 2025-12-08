@@ -64,16 +64,16 @@
     },
     "mobBehaviourType": "Mob",
     "mobCreatureType": "ILLAGER",
-    "attackStrength": 3,
+    "attackStrength": 4,
     "attackKnockback": 1.0,
     "knockbackResistance": 0.0,
-    "movementSpeed": 0.3,
+    "movementSpeed": 0.4,
     "stepHeight": 0.6,
     "armorBaseValue": 0.0,
     "trackingRange": 64,
-    "followRange": 16,
+    "followRange": 18,
     "health": 10,
-    "xpAmount": 0,
+    "xpAmount": 3,
     "waterMob": false,
     "breatheUnderwater": {
       "fixedValue": false
@@ -102,7 +102,7 @@
     "immuneToWither": false,
     "immuneToDragonBreath": false,
     "mobDrop": {
-      "value": ""
+      "value": "Items.IRON_INGOT"
     },
     "livingSound": {
       "value": "entity.villager.ambient"
@@ -133,9 +133,9 @@
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
     "rangedAttackRadius": 10.0,
-    "spawnThisMob": false,
+    "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
-    "spawningProbability": 100,
+    "spawningProbability": 150,
     "mobSpawningType": "monster",
     "minNumberOfMobsPerGroup": 4,
     "maxNumberOfMobsPerGroup": 4,

@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "cybercraft:item/sym_enc_key_texture"
-  }
-}

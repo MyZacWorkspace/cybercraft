@@ -8,9 +8,9 @@
       "registry_name": "smartphone",
       "metadata": {
         "files": [
+          "src/main/resources/assets/cybercraft/items/smartphone.json",
           "src/main/java/net/mcreator/cybercraft/item/SmartphoneItem.java",
-          "src/main/resources/assets/cybercraft/models/item/smartphone.json",
-          "src/main/resources/assets/cybercraft/items/smartphone.json"
+          "src/main/resources/assets/cybercraft/models/item/smartphone.json"
         ]
       }
     },
@@ -24,7 +24,8 @@
         "files": [
           "src/main/java/net/mcreator/cybercraft/entity/HackerEntity.java",
           "src/main/resources/assets/cybercraft/items/hacker_spawn_egg.json",
-          "src/main/java/net/mcreator/cybercraft/client/renderer/HackerRenderer.java"
+          "src/main/java/net/mcreator/cybercraft/client/renderer/HackerRenderer.java",
+          "src/main/resources/data/cybercraft/neoforge/biome_modifier/hacker_biome_modifier.json"
         ]
       }
     },
@@ -223,54 +224,6 @@
       }
     },
     {
-      "name": "SymmetricEncryptionKey",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "symmetric_encryption_key",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/cybercraft/items/symmetric_encryption_key.json",
-          "src/main/resources/assets/cybercraft/models/item/symmetric_encryption_key.json",
-          "src/main/java/net/mcreator/cybercraft/item/SymmetricEncryptionKeyItem.java"
-        ]
-      }
-    },
-    {
-      "name": "IfHoldingKey",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "if_holding_key",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mcreator/cybercraft/procedures/IfHoldingKeyProcedure.java"
-        ]
-      }
-    },
-    {
       "name": "NextQuestion",
       "type": "procedure",
       "compiles": true,
@@ -317,6 +270,116 @@
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/cybercraft/procedures/DisplayTimeProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "BreakableKeyToolInInventoryTickHeal",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "breakable_key_tool_in_inventory_tick_heal",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/BreakableKeyToolInInventoryTickHealProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "UseKey",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "use_key",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/UseKeyProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "DiamondKey",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "diamond_key",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/item/DiamondKeyItem.java",
+          "src/main/resources/assets/cybercraft/items/diamond_key.json",
+          "src/main/resources/assets/cybercraft/models/item/diamond_key.json"
+        ]
+      }
+    },
+    {
+      "name": "DiamondKeyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "diamond_key_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/cybercraft/recipe/diamond_key_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "GivePhoneToPlayer",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "give_phone_to_player",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/GivePhoneToPlayerProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "GivePhoneToPlayerOrig",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "give_phone_to_player_orig",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/cybercraft/procedures/GivePhoneToPlayerOrigProcedure.java"
         ]
       }
     }
@@ -381,6 +444,9 @@
   "tag_elements": {
     "ENTITIES:minecraft:illager": [
       "~CUSTOM:Hacker"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~CUSTOM:DiamondKey"
     ]
   },
   "tab_element_order": {},
@@ -399,9 +465,9 @@
       "gui.cybercraft.phone_interface.label_show_answer": "\u003cVAR:question2\u003e",
       "gui.cybercraft.phone_interface.button_legitimate": "Legitimate",
       "gui.cybercraft.phone_interface.button_phishing": "Phishing",
-      "item.cybercraft.symmetric_encryption_key": "Symmetric Encryption Key",
       "gui.cybercraft.phone_interface.button_next": "Next",
-      "gui.cybercraft.phone_interface.label_clock": "Clock"
+      "gui.cybercraft.phone_interface.label_clock": "Clock",
+      "item.cybercraft.diamond_key": "Breakable Key"
     }
   },
   "metadata": {
